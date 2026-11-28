@@ -10,9 +10,9 @@ export const campaignPattern = /^[a-z0-9][a-z0-9_-]{0,29}$/;
 // サイトの中のボタン（トップ・メニュー）から来た人の印。
 export const siteCampaign = 'site';
 // App Store Connect のプロバイダトークン（キャンペーンのリンクの pt。秘密ではない）。
-// App Store Connect でキャンペーンのリンクを1回作ると分かる。Apple は pt と ct を組で使う前提なので、
-// 未設定の間は iOS の印が数えられない（docs/download-campaign.md）。
-export const appleProviderToken = '';
+// App Store Connect のアナリティクス →「獲得」→「キャンペーン」でリンクを作ると分かる（2026-11-29 に確認）。
+// Apple は pt と ct を組で使う前提で、pt が無いと iOS の印が数えられない。
+export const appleProviderToken = '129133324';
 
 export function campaignFrom(search) {
   let value = null;

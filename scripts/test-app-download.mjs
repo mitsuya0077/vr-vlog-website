@@ -84,6 +84,8 @@ test('the landing page passes the announcement mark to the store', () => {
   assert.equal(ios.length, 1);
   assert.equal(appleCampaign(ios[0]), 'x-20261128-group');
   assert.equal(new URL(ios[0]).searchParams.get('mt'), '8');
+  // Apple は pt と ct を組で数える。pt は App Store Connect のキャンペーンのリンクで確かめた値。
+  assert.equal(new URL(ios[0]).searchParams.get('pt'), '129133324');
   const android = mobilePage('Android', true, '?c=discord-20261128-group').redirects;
   assert.deepEqual(playCampaign(android[0]),
     { utm_source: 'discord', utm_medium: 'vrvlog_download', utm_campaign: 'discord-20261128-group' });
