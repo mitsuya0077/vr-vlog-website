@@ -1,5 +1,5 @@
 {
-  "digest": "8dd5e64ff74a0c69a80409030a75de3791f589ba47d4150f09f4eac17b533d5a",
+  "digest": "2931bc4d600f60d9086d8f978f596af706ba3954cc91765276731538ac028fb6",
   "files": {
     "GUIDE.md": "fa679dc76df351f6217f9ecd5b0017a03a062a5574a1c0a01b8f07e33a52f5e7",
     "app.js": "4978129de68dc8e43020011c53389db5d31b93d62a5c68c79ac0f59126279fb8",
@@ -28,7 +28,7 @@
     "guide.js": "cf165f738b1a6a581d19a52311f301a5d5d1e0dac890b83021c0678b4342f31b",
     "guide/index.html": "efc9f80bcf6e725b7bc04a68c69b41d220dc37dce7ad9afd52bf3a0928445b68",
     "index.html": "b28e4d300735f31bbd857715623b0ecd354b9693d3baa50e9e0ae9ea1b69ae50",
-    "index.json": "ecb6f1641d5c0ea0fe78c0bceb4e579609b6daa65a5c036647eb330a8320dd23",
+    "index.json": "ca0babf18a3dd2ee68fa6acd5e2be16d799fcb275fce0e2ab345bc22fb2cff40",
     "localize.js": "b6b33f32d8df882a593794a9a1f7e8cbc61fa0c12fed1d68fa1bf73688eeed90",
     "sitemap.xml": "fae57421647e3a3297630ef01a47d35da53f03240618f6d6a4f8b464c8eb0cbf",
     "styles.css": "fb6d238e6bb39c00ecdd1daeb0febb7842f77d03c6d0b48a33f1d4196c24b1fd"
@@ -36,9 +36,9 @@
   "id": "com.vrvlog.packages",
   "publisher": {
     "repository": "VR-Vlog/VR-Vlog-Avatar-Exporter",
-    "run_id": 46895117683,
-    "run_number": 2328,
-    "source_commit": "f7fbff1a3d001b8435cb2a78a963c474aa1e86ed",
+    "run_id": 47003202851,
+    "run_number": 2337,
+    "source_commit": "f63fd0a30623a7166a327099d700836bfbfc2592",
     "workflow": ".github/workflows/build-listing.yml"
   },
   "schema": 2
