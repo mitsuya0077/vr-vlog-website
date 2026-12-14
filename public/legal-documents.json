@@ -278,12 +278,12 @@
           "GitHub：公式サイトの配信、本アプリの字幕フォントの一部の配信",
           "X・メールサービス：問い合わせへの対応",
           "本アプリと公式サイトで利用する外部サービス（第1項、第3項、第5項、第5-2項、第7項、第8項、第8-2項、第8-3項、第12項に記載のものを含みます）のうち、次の事業者は日本国外で情報を取り扱います。Googleは、サービスによって取扱いの形が異なります。",
-          "運営者の委託を受けて取り扱う事業者：Google LLC（米国。Firebase Authentication、Cloud Firestore、Google Analytics for Firebase、Firebase Crashlytics、Firebase Cloud Messaging、公式サイトのアクセス解析、お問い合わせのメールのGoogle Workspaceでの受信・保存）、Cloudflare, Inc.（米国。QRクラウド転送、機能の設定の配信（OSとアプリのバージョン等）、フィードバックの通信処理、公式サイトの地域判定、不正利用対策）",
+          "運営者の委託を受けて取り扱う事業者：Google LLC（米国。Google Analytics for Firebase、Firebase Crashlytics、Firebase Cloud Messaging、公式サイトのアクセス解析）、Google Asia Pacific Pte. Ltd.（シンガポール。Firebase Authentication、Cloud Firestore、お問い合わせのメールのGoogle Workspaceでの受信・保存。Firebase AuthenticationとCloud Firestoreは、同社の認定再販業者であるGoogle Cloud Japan G.K.（日本）との契約に基づきます）、Cloudflare, Inc.（米国。QRクラウド転送、機能の設定の配信（OSとアプリのバージョン等）、フィードバックの通信処理、公式サイトの地域判定、不正利用対策）",
           "これらの事業者は、各社が定めるデータ処理の条件（Googleの「Firebase データ処理およびセキュリティ規約」「Cloud データ処理追加条項」（Google Cloudのプロジェクトに適用されるものと、Google Workspace利用規約に参照により組み込まれるもの）、「Google 広告データ処理規約」（アクセス解析に適用）、Cloudflareの「Customer Data Processing Addendum」）により、運営者の指示に基づく取扱い、従業者の守秘、安全管理措置、再委託先の管理、契約終了時の削除、漏えい等の通知等の義務を負っています。運営者は、これらの措置の実施状況と、それに影響しうる外国の制度を年1回確認し、措置の継続が困難になった場合は提供を停止します。",
           "本ポリシーへの同意に基づいて提供する事業者：Discord Inc.（米国。フィードバックの配信・保存）、Google LLC（米国。運営者の個人のGmailでのお問い合わせのメールの受信・保存。第14項の窓口あてのメールの転送と、第11項の窓口あてのメールの受信）。Discordへの提供は、本アプリの利用開始時と本ポリシーの改定時に、利用規約と本ポリシーへの同意を得ます。Googleへの提供は、第11項と第14項の窓口にこの提供を記載し、同意いただける場合に限り送信をお願いしており、送信をもって同意いただいたものとして取り扱います。DiscordとGoogle（個人のGmail）は、運営者との間でデータ処理の条件を定めておらず、自らのプライバシーポリシー（第13項）に従って情報を取り扱います。データ処理の条件を定めていないため、両社が講じる個人情報の保護のための措置について、運営者は、各社が公表するプライバシーポリシー以上の情報を得ていません。",
           "各社が自らの方針で取り扱う事業者：Apple Inc.（米国。App Store・TestFlight、更新確認、Apple Push Notification service、Appleでサインイン）、Google LLC（米国。Google Play、In-App Updates、MediaPipe・ARCore・ML Kit、Android版のNearby Connections、Googleのログイン、公式サイトのフォント配信）、GitHub, Inc.（米国。公式サイトの配信、本アプリの字幕フォントの一部の配信）、X Corp.（米国。Xでの問い合わせ）。これらは、利用者が各サービスを利用し、又は本アプリ・公式サイトに組み込まれた各社の部品が各社へ送信するもので、第13項の各社の方針が適用されます。",
-          "各社は、米国以外の国で情報を処理・保管する場合があります。Cloud Firestoreのデータは日本（東京）に保存します。それ以外のGoogleのFirebaseのサービスとGmailは、Google又はその委託先が施設を持つ国で処理・保管する場合があり、サービスごとの処理国は公表されていないため、米国以外の処理国を特定できません。",
-          "米国には、個人情報の保護に関する包括的な連邦法はなく、分野ごとの法律と州法があります。米国はAPECの越境プライバシールール（CBPR）システムに参加しています（第13項の個人情報保護委員会の調査結果）。",
+          "各社は、所在国以外の国で情報を処理・保管する場合があります。Cloud Firestoreのデータは日本（東京）に保存し、Firebase Authenticationは米国のデータセンターだけで処理します。それ以外のGoogleのFirebaseのサービス、Google Workspace、Gmailは、Google又はその委託先が施設を持つ国で処理・保管する場合があり、サービスごとの処理国は公表されていないため、処理国を特定できません。",
+          "米国には、個人情報の保護に関する包括的な連邦法はなく、分野ごとの法律と州法があります。米国はAPECの越境プライバシールール（CBPR）システムに参加しています（第13項の個人情報保護委員会の調査結果）。シンガポールには、民間部門に適用される包括的な法律として個人データ保護法（Personal Data Protection Act 2012）があり、シンガポールもCBPRシステムに参加しています（第13項の個人情報保護委員会の調査結果）。",
           "体制の整備の方法、提供先が講じる措置の概要、確認の頻度と方法、その他の外国への提供に関する情報は、第11項の窓口で提供します。",
           "外部サービスが独自に取得する情報や、利用者が直接送信・共有する情報には、各提供者の方針も適用されます。"
         ]
@@ -365,7 +365,8 @@
           "Firebaseのプライバシーとセキュリティ\nhttps://firebase.google.com/support/privacy",
           "Firebaseのデータ処理とセキュリティに関する規約\nhttps://firebase.google.com/terms/data-processing-terms/",
           "Cloudflare：Customer Data Processing Addendum\nhttps://www.cloudflare.com/cloudflare-customer-dpa/",
-          "個人情報保護委員会：外国における個人情報の保護に関する制度等の調査（アメリカ合衆国（連邦））\nhttps://www.ppc.go.jp/files/pdf/USA_report.pdf"
+          "個人情報保護委員会：外国における個人情報の保護に関する制度等の調査（アメリカ合衆国（連邦））\nhttps://www.ppc.go.jp/files/pdf/USA_report.pdf",
+          "個人情報保護委員会：外国における個人情報の保護に関する制度等の調査（シンガポール）\nhttps://www.ppc.go.jp/files/pdf/singapore_report.pdf"
         ]
       },
       {
