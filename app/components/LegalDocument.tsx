@@ -1,5 +1,6 @@
 import legal from "../../public/legal-documents.json";
 import vrchatLegal from "../../data/vrchat-legal-documents.json";
+import avatakeLegal from "../../data/avatake-legal-documents.json";
 import { AnalyticsSettings } from "./AnalyticsSettings";
 
 // ASCII URL characters only, so a full-width "）" or Japanese text right after a URL is not linked.
@@ -37,11 +38,22 @@ export function LegalDocument({ kind }: { kind: "terms" | "privacy" }) {
   </article>;
 }
 
+type ProductLegal = { title: string; revisionLabel: string; intro: string[]; sections: { heading: string; paragraphs: string[] }[] };
+
 export function VrchatLegalDocument({ kind }: { kind: "terms" | "privacy" }) {
-  const document = vrchatLegal[kind];
+  return <ProductLegalDocument document={vrchatLegal[kind]} />;
+}
+
+export function AvatakeLegalDocument({ kind }: { kind: "terms" | "privacy" }) {
+  return <ProductLegalDocument document={avatakeLegal[kind]} />;
+}
+
+function ProductLegalDocument({ document }: { document: ProductLegal }) {
   return <article className="legal-document" aria-label={document.title}>
     <p className="privacy-updated">{document.revisionLabel}</p>
-    <div className="legal-intro">{document.intro.map((paragraph, index) => <LegalParagraph key={index} text={paragraph} />)}</div>
+    {document.intro.length > 0
+      ? <div className="legal-intro">{document.intro.map((paragraph, index) => <LegalParagraph key={index} text={paragraph} />)}</div>
+      : null}
     {document.sections.map(section => <section className="document-section" key={section.heading}>
       <h2>{section.heading}</h2>
       {section.paragraphs.map((paragraph, index) => <LegalParagraph key={index} text={paragraph} />)}

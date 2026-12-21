@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { siteHref } from "../site";
 
-type Product = "mobile" | "vrchat";
+type Product = "mobile" | "vrchat" | "avatake";
 
 const legalLinks: Record<Product, { privacy: string; terms: string }> = {
   mobile: { privacy: "/privacy/", terms: "/terms/" },
   vrchat: { privacy: "/vrchat/privacy/", terms: "/vrchat/terms/" },
+  avatake: { privacy: "/avatake/privacy/", terms: "/avatake/terms/" },
 };
 
 export function Brand() {
