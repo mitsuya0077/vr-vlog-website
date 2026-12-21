@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Subpage } from "../components/SiteChrome";
 import { siteHref } from "../site";
+import legal from "../../public/legal-documents.json";
 export const metadata: Metadata = { title: "対応環境・サポート | VR Vlog", alternates: { canonical: "https://vrvlog.fun/support/" } };
 export default function Support() {
   return <Subpage title="対応環境・サポート">
@@ -16,6 +17,14 @@ export default function Support() {
       <details><summary>どんなアバターを使えますか？</summary><p>iOS版・Android版ともに、端末に保存したVRM 0.x / 1.0のファイルや、VRoid Hubに自分が登録したモデルを読み込めます。</p><p>PCからは、エクスポーターに表示されるQRコードを読み取ってアバターを受け取れます。</p><p>lilToonのモデルは、エクスポーターでVRMに書き出してから読み込みます。導入方法は、{" "}<a className="text-link" href={siteHref("/exporter/")}>エクスポーター導入ページ</a>{" "}をご確認ください。</p></details>
       <details><summary>無料で使えますか？</summary><p>公開初期は、撮影・編集・保存を含む提供中の全機能を、広告なし・無料で利用できます。今後、提供条件を変更する場合があります。<a className="text-link" href={siteHref("/terms/")}>公開初期の無料提供について</a>をご確認ください。</p></details>
     </div></section>
-    <section className="document-section" id="contact"><h2>お問い合わせ</h2><p>メールでのお問い合わせも受け付けています。<br /><a className="text-link" href="mailto:info@vrvlog.fun">info@vrvlog.fun</a></p><p>アプリについてのお問い合わせは、開発者のX（@uribou_vrc）へご連絡ください。アプリを起動できない場合もご利用いただけます。</p><a className="text-link" href="https://x.com/uribou_vrc">開発者のX（@uribou_vrc）へ →</a><p>不具合の報告や機能のご要望は、アプリの「設定」→「フィードバック」からも送信できます。返信が必要な場合は返信先を記入してください。</p><p>公開の投稿に個人情報や診断ログを記載せず、パスワードや決済情報は送信しないでください。Xの利用にはX側のログイン等が必要な場合があります。</p></section>
+    <section className="document-section" id="contact">
+      <h2>お問い合わせ</h2>
+      <p>スマートフォン版VR Vlogに関するお問い合わせは、VR Vlog株式会社が受け付けます。アプリを起動できない場合もご連絡いただけます。</p>
+      <p>メールは担当者の個人用Gmail（米国）にも自動転送・保存されます。<a className="text-link" href={siteHref("/privacy/#overseas")}>プライバシーポリシー第9項の転送先と保護措置</a>を確認し、この取扱いに同意する場合に送信してください。</p>
+      <p><a className="text-link" href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a></p>
+      <p>不具合やご要望は「設定」→「フィードバックを送る」からも送信できます。内容は米国のDiscordを通じて届きます。返信が必要な場合は返信先を記入してください。</p>
+      <p>パスワード、認証コード、決済情報は送らないでください。</p>
+      <p><a className="text-link" href={siteHref("/privacy/#account-deletion")}>アカウントの削除を依頼する</a></p>
+    </section>
   </Subpage>;
 }
