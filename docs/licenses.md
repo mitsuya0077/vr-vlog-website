@@ -20,7 +20,7 @@ When dependencies or assets change:
   app dependencies separate from exporter dependencies and website build tools.
 - For the website, inspect `package-lock.json` and Next.js's bundled libraries,
   not only the top-level `package.json`. Native build tools are described with
-  their build scope; they are not served as native executables by GitHub Pages.
+  their build scope; they are not served as native executables by the website.
 - Do not publish private app source, SDK injection files, credentials, machine
   paths, raw device captures, or avatar model files.
 - Retain nearby avatar and VOICEVOX credits in existing images/video pages.
