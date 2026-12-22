@@ -1,5 +1,5 @@
 {
-  "digest": "d388b089ada619a534eebae4fc43f5ca42b7ea24dafb6127da8f493e36374725",
+  "digest": "d252c6abb5e7a9e66d27de81f0e6617b49f11a630301a89938b498a0b8e13a19",
   "files": {
     "GUIDE.md": "fa679dc76df351f6217f9ecd5b0017a03a062a5574a1c0a01b8f07e33a52f5e7",
     "app.js": "4978129de68dc8e43020011c53389db5d31b93d62a5c68c79ac0f59126279fb8",
@@ -36,9 +36,9 @@
   "id": "com.vrvlog.packages",
   "publisher": {
     "repository": "VR-Vlog/VR-Vlog-Avatar-Exporter",
-    "run_id": 50937365130,
-    "run_number": 2469,
-    "source_commit": "687cd746cefbcab70c5620af323cd187c61678a7",
+    "run_id": 50946629982,
+    "run_number": 2476,
+    "source_commit": "87068d9f48362682393aa43cf7b577b6cf79d88c",
     "workflow": ".github/workflows/build-listing.yml"
   },
   "schema": 2
