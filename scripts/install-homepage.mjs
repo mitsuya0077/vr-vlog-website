@@ -28,3 +28,16 @@ if (!exporterHtml.includes('src="/localize.js"')) {
   if (!exporterHtml.includes("</head>")) throw new Error("Invalid exporter page");
   writeFileSync(exporterPage, exporterHtml.replace("</head>", '<script defer src="/localize.js"></script></head>'));
 }
+
+// Cloudflare Pages can still serve removed files from its asset cache.
+// Redirect only the two withdrawn URLs while their files are absent.
+const withdrawn = [
+  "/exporter/skills/vr-vlog-transfer/SKILL.md",
+  "/exporter/skills/vr-vlog-transfer/agents/openai.yaml",
+];
+const redirects = withdrawn
+  .filter(path => !existsSync("out" + path))
+  .map(path => path + " /exporter/ 302");
+if (redirects.length) {
+  writeFileSync("out/_redirects", "\n" + redirects.join("\n") + "\n", { flag: "a" });
+}
