@@ -1,8 +1,8 @@
 {
-  "digest": "d388b089ada619a534eebae4fc43f5ca42b7ea24dafb6127da8f493e36374725",
+  "digest": "0e3e57a0d77f7e02a686ad870a943cb66750803a1f4f2e835cdbefc4db064899",
   "files": {
-    "GUIDE.md": "fa679dc76df351f6217f9ecd5b0017a03a062a5574a1c0a01b8f07e33a52f5e7",
-    "app.js": "4978129de68dc8e43020011c53389db5d31b93d62a5c68c79ac0f59126279fb8",
+    "GUIDE.md": "dd2f33b3035674132818aa68e24c9a71c511fc14f421f2ba83f7595a9231b150",
+    "app.js": "876d6332ca46e170f76a5df22263382ddf2487e057d368f92432b3960c276442",
     "assets/README.md": "543934829ee8a3f4615f037c959ae6c696793b29a4be90d9899bd3689ed156dd",
     "assets/capture-sunset.webp": "090af02450b2f334b45253b967a37b0763bb180654e59d227c31988a335b1a37",
     "assets/favicon-phone-16.png": "101e17439098d20c224f346c2847a8afd1c73e5d930ac600302c2ca1322090c0",
@@ -27,18 +27,20 @@
     "guide.css": "01c9b33f4b5130303b6d8b16013aa6f804e1040d3d80fc5bd2bc9ac51f324bd1",
     "guide.js": "cf165f738b1a6a581d19a52311f301a5d5d1e0dac890b83021c0678b4342f31b",
     "guide/index.html": "efc9f80bcf6e725b7bc04a68c69b41d220dc37dce7ad9afd52bf3a0928445b68",
-    "index.html": "b28e4d300735f31bbd857715623b0ecd354b9693d3baa50e9e0ae9ea1b69ae50",
+    "index.html": "87e04f46e2bfc30bbd7f20d22db0d64de417f0f64290675373a040f7b1a48e72",
     "index.json": "7bc2e1b957da451f9392db109f37f5d96370e16a48934b82e8522ff6a0b84fe3",
     "localize.js": "b6b33f32d8df882a593794a9a1f7e8cbc61fa0c12fed1d68fa1bf73688eeed90",
     "sitemap.xml": "fae57421647e3a3297630ef01a47d35da53f03240618f6d6a4f8b464c8eb0cbf",
-    "styles.css": "fb6d238e6bb39c00ecdd1daeb0febb7842f77d03c6d0b48a33f1d4196c24b1fd"
+    "skills/vr-vlog-transfer/SKILL.md": "67dc041f404d37a74a46a3d9d4af6b25228ccdff8f3402af187dc3f2febe70ea",
+    "skills/vr-vlog-transfer/agents/openai.yaml": "fed14993f512d084fb2336f59ab11630537a5a3f1513578b3a3ed65e4fa31b3d",
+    "styles.css": "a2ca5df4a36e115becd946af4c84e0c200e6d965eac000d154cf135222ecc1db"
   },
   "id": "com.vrvlog.packages",
   "publisher": {
     "repository": "VR-Vlog/VR-Vlog-Avatar-Exporter",
-    "run_id": 50937365130,
-    "run_number": 2469,
-    "source_commit": "687cd746cefbcab70c5620af323cd187c61678a7",
+    "run_id": 50942806640,
+    "run_number": 2472,
+    "source_commit": "3382c70b19b37ffc6a87506995216ce45de6b8d4",
     "workflow": ".github/workflows/build-listing.yml"
   },
   "schema": 2
