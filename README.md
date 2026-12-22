@@ -19,6 +19,17 @@ Repository: <https://github.com/mitsuya0077/vr-vlog-website>
 This repository contains only the official website. It is separate from the
 VR Vlog iOS application and the lilToon VRM exporter.
 
+## Hosting
+
+`https://vrvlog.fun/` and `https://www.vrvlog.fun/` are served by Cloudflare
+Pages (project `vr-vlog-website`) through its Git integration. Every push to
+`main` runs `npm run build:pages && python3 scripts/verify-localization.py`
+with `NODE_VERSION=22` and publishes `out/`; preview deployments are off.
+Cloudflare reads the generated `out/_redirects` as redirect rules, so that file
+is not served itself. GitHub Pages is not used. The former
+`https://mitsuya0077.github.io/vr-vlog-website/` URLs are forwarded to this site
+by the legacy personal Pages repository (`mitsuya0077/mitsuya0077.github.io`).
+
 ## Exporter publication
 
 `public/exporter/` is the generated official Exporter site and VPM listing.
