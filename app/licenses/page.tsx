@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../metadata";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Subpage } from "../components/SiteChrome";
@@ -8,11 +8,11 @@ type LicenseEntry = { name: string; version: string; license: string; source: st
 type LicenseGroup = { id: string; title: string; description: string; entries: LicenseEntry[] };
 const groups: LicenseGroup[] = notices;
 
-export const metadata: Metadata = {
-  title: "ライセンス・クレジット | VR Vlog",
-  description: "VR Vlog、エクスポーター、公式サイトで使用するソフトウェアと素材のライセンス・著作権表示。",
-  alternates: { canonical: "https://vrvlog.fun/licenses/" },
-};
+export const metadata = pageMetadata(
+  "/licenses/",
+  "ライセンス・クレジット | VR Vlog",
+  "VR Vlog、エクスポーター、公式サイトで使用するソフトウェアと素材のライセンス・著作権表示。",
+);
 
 export default function LicensesPage() {
   return <Subpage title="ライセンス・クレジット">

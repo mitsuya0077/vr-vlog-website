@@ -15,9 +15,9 @@ export default function Home() {
   return <div className="site" id="top"><a className="skip-link" href="#main-content">本文へ移動</a><LegacyLinks basePath={sitePath} /><SiteHeader />
     <main className="wrap" id="main-content">
       <section className="section hero" id="capture" aria-labelledby="hero-heading">
-        <div className="hero-copy"><div className="eyebrow">iPhone用アプリ</div><h1 id="hero-heading">アバターで<br /><span>Vlogを撮る</span></h1>
-          <p className="hero-lead">あなたの姿をアバターに置き換えて撮影するiPhoneアプリです。<br className="desktop-break" />背景は実写のまま、表情や顔の向きがアバターに反映されます。<br className="desktop-break" />内カメラと外カメラを同時に撮れます。</p>
-          <div className="launch-note"><span>公開初期は、全機能を広告なし・無料で。</span><a href="#free-access">提供条件</a></div>
+        <div className="hero-copy"><div className="eyebrow">iPhone・Android対応</div><h1 id="hero-heading">アバターで<br /><span>Vlogを撮る</span></h1>
+          <p className="hero-lead">VR Vlogは、アバターで実写Vlogを撮るアプリです。<br className="desktop-break" />背景は実写のまま、表情や顔の向きがアバターに反映されます。<br className="desktop-break" />内カメラと外カメラを同時に撮れます。</p>
+          <div className="launch-note"><span>通常の撮影・編集は無料で、ログインも不要です。</span><a href="#free-access">提供条件</a></div>
           <div className="hero-actions">
             <a className="store-badge" href="https://apps.apple.com/jp/app/vr-vlog/id6789953414" aria-label="App StoreでVR Vlogをダウンロード"><img src={siteHref("/images/app-store-badge-ja.svg")} alt="App Storeからダウンロード" width={196} height={72} /></a>
             <a className="sub-link" href="#log">できることを見る <span aria-hidden="true">↓</span></a>
@@ -70,7 +70,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section free-section" id="free-access" aria-labelledby="free-heading"><div className="tag">ご利用について</div><h2 id="free-heading">公開初期の無料提供について</h2><div className="free-copy">{freeAccessParagraphs.map((text, i) => <p className={i === 0 ? "free-lead" : undefined} key={text}>{text}</p>)}</div></section>
+      <section className="section free-section" id="free-access" aria-labelledby="free-heading"><div className="tag">ご利用について</div><h2 id="free-heading">無料で使える機能とVR Vlog Pro</h2><div className="free-copy">{freeAccessParagraphs.map((text, i) => <p className={i === 0 ? "free-lead" : undefined} key={text}>{text}</p>)}</div></section>
       <section className="section support" id="support" aria-labelledby="support-heading"><div><h2 id="support-heading">対応環境・サポート</h2><p>iOS 17以降・対応iPhone</p></div><nav className="support-links" aria-label="サポート"><a href={siteHref("/support/#requirements")}>対応環境</a><a href={siteHref("/support/#faq")}>よくある質問</a><a href={siteHref("/support/#contact")}>お問い合わせ</a></nav></section>
     </main><noscript><div className="legacy-fallback" id="privacy"><a href={siteHref("/privacy/")}>プライバシーポリシーを開く</a></div></noscript><SiteFooter />
   </div>;

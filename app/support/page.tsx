@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../metadata";
 import { Subpage } from "../components/SiteChrome";
 import { siteHref } from "../site";
 import legal from "../../public/legal-documents.json";
-export const metadata: Metadata = { title: "対応環境・サポート | VR Vlog", alternates: { canonical: "https://vrvlog.fun/support/" } };
+export const metadata = pageMetadata(
+  "/support/",
+  "VR Vlogの使い方・対応機種・料金とよくある質問",
+  "スマホ版VR Vlogの対応機種と無料で使える機能、VRMアバターの読み込み、顔トラッキング、AndroidのAR配置について回答します。",
+);
 export default function Support() {
   return <Subpage title="対応環境・サポート">
     <section className="document-section" id="requirements"><h2>ダウンロード・対応環境</h2>
@@ -13,9 +17,40 @@ export default function Support() {
       <p>対応端末・必要なOS・インストール可否は、各ストアでご確認ください。</p>
     </section>
     <section className="document-section" id="faq"><h2>よくある質問</h2><div className="faq-list">
-      <details><summary>「動画」と「ログ」の違いは？</summary><p>「ログ」は1回2秒の短い動画です。撮ったログを選ぶと、最大30ログ・60秒のVlogにまとめられます。撮影した動画は、トリムや文字入れ、フィルタで編集できます。</p></details>
-      <details><summary>どんなアバターを使えますか？</summary><p>iOS版・Android版ともに、端末に保存したVRM 0.x / 1.0のファイルや、VRoid Hubに自分が登録したモデルを読み込めます。</p><p>PCからは、エクスポーターに表示されるQRコードを読み取ってアバターを受け取れます。</p><p>lilToonのモデルは、エクスポーターでVRMに書き出してから読み込みます。導入方法は、{" "}<a className="text-link" href={siteHref("/exporter/")}>エクスポーター導入ページ</a>{" "}をご確認ください。</p></details>
-      <details><summary>無料で使えますか？</summary><p>公開初期は、撮影・編集・保存を含む提供中の全機能を、広告なし・無料で利用できます。今後、提供条件を変更する場合があります。<a className="text-link" href={siteHref("/terms/")}>公開初期の無料提供について</a>をご確認ください。</p></details>
+      <details id="getting-started">
+        <summary>自分のアバターやPCがなくても撮れますか？</summary>
+        <p>はい。スマホ版VR Vlogの初期アバターで撮影できます。通常の撮影・編集にログインは必要ありません。</p>
+        <p><a className="text-link" href={siteHref("/mobile/#samples")}>撮影例を見る</a></p>
+      </details>
+      <details id="pricing">
+        <summary>無料で使えますか？</summary>
+        <p>通常の撮影・編集・保存・書き出し・共有とエモートは無料です。</p>
+        <p>VR Vlog Proの提供状況はアプリのバージョンや地域によって異なります。料金は購入前にストアの画面でご確認ください。</p>
+        <p><a className="text-link" href={siteHref("/terms/")}>利用規約 第2項（料金・対象機能）</a></p>
+      </details>
+      <details id="face-tracking">
+        <summary>顔出しせずにVlogを撮れますか？</summary>
+        <p>自分の顔の向きや表情をアバターに反映して撮影できます。顔の追跡が外れると、実際の顔や背景が映ることがあります。共有前に映像と音声をご確認ください。</p>
+      </details>
+      <details id="android-tracking">
+        <summary>Androidでアバターの表情が動かないときは？</summary>
+        <p>設定の「フェイストラッキングのデータ利用」をご確認ください。Androidでは、MediaPipeの利用に同意しなくても撮影できますが、顔の動きはアバターに反映されません。</p>
+        <p><a className="text-link" href={siteHref("/privacy/")}>プライバシーポリシー</a></p>
+      </details>
+      <details id="video-and-log">
+        <summary>「動画」と「ログ」の違いは？</summary>
+        <p>「動画」はひとつの場面を続けて撮りたいときに使います。「ログ」は1回2秒の短い動画で、最大30本をつないで最長60秒のVlogにまとめられます。</p>
+      </details>
+      <details id="avatars">
+        <summary>どんなアバターを使えますか？</summary>
+        <p>iOS版・Android版ともに、端末に保存したVRM 0.x / 1.0のファイルや、VRoid Hubに自分が登録したモデルを読み込めます。</p>
+        <p>lilToonのモデルは、エクスポーターでVRMに書き出してから読み込みます。導入方法は、{" "}<a className="text-link" href={siteHref("/exporter/")}>エクスポーター導入ページ</a>{" "}をご確認ください。</p>
+      </details>
+      <details id="transfer">
+        <summary>Unityのアバターをスマホに送るには？</summary>
+        <p>PCのUnityにVR Vlog Avatar Exporterを導入し、「VR Vlog」から「アプリに転送（かんたん）」を選びます。表示されたQRコードをスマホで読み取り、アプリでアバターを受け取ります。</p>
+        <p><a className="text-link" href={siteHref("/guide/")}>VR Vlog アバター導入ガイド</a></p>
+      </details>
     </div></section>
     <section className="document-section" id="contact">
       <h2>お問い合わせ</h2>

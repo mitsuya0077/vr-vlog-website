@@ -2,16 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vrvlog.fun/</loc>
-    <lastmod>2026-11-09</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://vrvlog.fun/mobile/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://vrvlog.fun/vrchat/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://vrvlog.fun/vrchat/privacy/</loc>
@@ -23,28 +22,29 @@
   </url>
   <url>
     <loc>https://vrvlog.fun/guide/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://vrvlog.fun/exporter/</loc>
   </url>
   <url>
     <loc>https://vrvlog.fun/privacy/</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://vrvlog.fun/terms/</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://vrvlog.fun/licenses/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://vrvlog.fun/support/</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://vrvlog.fun/download/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

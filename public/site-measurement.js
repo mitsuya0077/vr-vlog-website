@@ -5,8 +5,10 @@
   if (location.origin !== origin || window.VRVlogMeasurement) return;
   const measurementId = 'G-P5NNKTYS39';
   const preferenceKey = 'vrvlog.website.analytics';
-  const groups = { '/': 'home', '/exporter/': 'exporter', '/guide/': 'guide', '/support/': 'support' };
-  const group = groups[location.pathname];
+  const groups = { '/': 'home', '/mobile/': 'mobile', '/download/': 'download',
+    '/exporter/': 'exporter', '/guide/': 'guide', '/support/': 'support' };
+  const pagePath = location.pathname;
+  const group = groups[pagePath];
   let active = false;
   let stopped = false;
   let pageSent = false;
@@ -78,10 +80,10 @@
   if (!group || disabled() || document.prerendering) return;
 
   function send(name, parameters) {
-    if (!active || disabled()) return;
+    if (!active || disabled() || location.pathname !== pagePath) return;
     window.gtag('event', name, {
       send_to: measurementId, page_group: group, page_title: group,
-      page_location: origin + location.pathname, page_referrer: '', ...parameters
+      page_location: origin + pagePath, page_referrer: '', ...parameters
     });
   }
 
@@ -91,6 +93,9 @@
       if (url.username || url.password || url.port) return null;
       if (url.protocol === 'https:') {
         if (url.hostname === 'apps.apple.com' && /\/id6789953414$/.test(url.pathname)) return 'ios_store';
+        if (url.origin + url.pathname === 'https://play.google.com/store/apps/details'
+            && url.searchParams.getAll('id').length === 1
+            && url.searchParams.get('id') === 'com.mitsuya0077.facemaskvtuber') return 'android_store';
         if (url.origin + url.pathname === 'https://groups.google.com/g/vrvlog-android-test') return 'android_group';
         if (url.origin + url.pathname === 'https://play.google.com/apps/testing/com.mitsuya0077.facemaskvtuber') return 'android_test';
         if (url.origin === origin && url.pathname === '/exporter/') return 'exporter';
@@ -111,7 +116,7 @@
     const target = destination(anchor);
     if (!target) return;
     const placement = anchor.closest('footer') ? 'footer' : anchor.closest('header,nav') ? 'nav'
-      : anchor.closest('.hero') ? 'hero' : 'body';
+      : anchor.closest('.hero,.product-intro') ? 'hero' : 'body';
     send('acquisition_click', { destination: target, placement });
   }
   document.addEventListener('click', click);
@@ -176,7 +181,7 @@
         ad_user_data: 'denied', ad_personalization: 'denied' });
       window.gtag('js', new Date());
       window.gtag('config', measurementId, { send_page_view: false, page_referrer: '',
-        page_location: origin + location.pathname, page_title: group,
+        page_location: origin + pagePath, page_title: group,
         ignore_referrer: true, campaign_id: 'not_collected', campaign_source: 'not_collected',
         campaign_medium: 'not_collected', campaign_name: 'not_collected',
         campaign_term: 'not_collected', campaign_content: 'not_collected',

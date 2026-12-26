@@ -1,31 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
+import { pageMetadata } from "./metadata";
 
 const siteUrl = "https://vrvlog.fun/";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "VR Vlog | アバターでVlogを撮る",
-  description:
-    "あなたの姿をアバターに置き換えて撮影するiPhoneアプリ。2秒ずつ撮ったログをつないでVlogを作り、動画のカットや文字入れもできます。",
   applicationName: "VR Vlog",
-  alternates: {
-    canonical: siteUrl,
-  },
-  openGraph: {
-    title: "VR Vlog",
-    description: "アバターでVlogを撮る。短い動画を撮るだけで、かんたんに1本のVlogに。",
-    url: siteUrl,
-    siteName: "VR Vlog",
-    locale: "ja_JP",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "VR Vlog",
-    description: "アバターでVlogを撮る。短い動画を撮るだけで、かんたんに1本のVlogに。",
-  },
+  ...pageMetadata("/", "VR Vlog公式｜アバターで実写Vlogを撮るスマホアプリとVRChat版",
+    "VR Vlogは、アバターと一緒に動画を撮って編集できるアプリです。現実の風景とVRMアバターを撮るならiPhone・Android版、VRChatのワールドで録画するならWindows版を選べます。"),
 };
 
 export const viewport: Viewport = {

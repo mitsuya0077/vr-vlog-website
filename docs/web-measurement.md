@@ -1,8 +1,28 @@
 # サイトの計測と集客導線
 
-対象は `https://vrvlog.fun/` と `/exporter/`、`/guide/`、`/support/`。
+対象は `https://vrvlog.fun/` と `/mobile/`、`/download/`、`/exporter/`、`/guide/`、`/support/`。
 アプリ本体・アプリのFirebaseプロジェクトとイベントは変更しない。
-この文書は接続仕様と管理画面の確認記録。サイトへのタグ設置と実データ受信は未完了。
+この文書は接続仕様と、設定当時の確認記録をまとめたもの。公開環境での受信状況はGA4で確認する。
+
+## スマホ版とストアへの移動（2026-12-26 JST）
+
+日本からのアクセスと判定し、既存の停止設定やブラウザーの拒否設定を確認して
+計測を開始できた場合に限り、次の操作を集計する。
+
+- `/mobile/` と `/download/` の表示をそれぞれ `mobile` と `download` に分ける。
+- ストアへの直リンク、スマホでストアへのリンクに切り替わったボタン、
+  QRコードのダイアログ内のストアリンクを利用者が選んだときに
+  `acquisition_click` を記録する。ダイアログ内のリンクの `placement` は `body`。
+- Google Playは `https://play.google.com/store/apps/details` の
+  `id` が1つで `com.mitsuya0077.facemaskvtuber` と一致したときだけ
+  `android_store` とする。テスト用の `android_test` と区別する。
+  ストア側のキャンペーン識別子やリンク先のクエリはGA4に送らない。
+
+QRコードの表示・読み取り、URLのコピー、スマホの `/download/` からの自動転送は
+ストアクリックに含めない。自動転送は計測の準備を待たずに行うため、
+ページ表示も記録できない場合がある。計測開始前のクリックは後から送信しない。
+インストール数や購入数はストア側の集計で確認する。変更前に収集していなかった
+ページや遷移先の比較では、過去の欠測をゼロと扱わない。
 
 ## 計測実装と公開準備（2026-10-24 JST）
 
@@ -35,7 +55,7 @@ Workerを有効にする。問題があればWorkerをOFFへ戻し、サイト�
 専用アカウント `VR Vlog Website` のWorkers Freeを確認し、計測OFF・ログOFFで配置した。
 サイト設定の配置とWorkerの `MEASUREMENT_ENABLED: false → true` を、対象PRの公開承認へ含める。
 
-ローカルの対象検証は `node --test scripts/test-site-measurement.mjs`。
+ローカルの対象検証は `node --test scripts/test-site-measurement.mjs scripts/test-app-download.mjs`。
 Googleの実タグ・Cookie・実送信の検証とは区別し、有効化後の実受信を別に確認する。
 Googleが標準生成する `first_visit` / `session_start` / `user_engagement` は独自イベントと区別する。
 独自パラメーターの分析に使うカスタム定義は、サイト用プロパティだけへ
@@ -97,8 +117,8 @@ mySI PR #215を `2bf28b671244f6b64f59f26e916e921ba9b74ea2` へマージし、既
 
 | イベント | 発生点 | 固定値で送る属性 | 分かること |
 | --- | --- | --- | --- |
-| `page_view` | 計測が可能な範囲で、対象ページの表示1回につき1件 | `page_group`: home / exporter / guide / support | 計測できたブラウザーのページ表示 |
-| `acquisition_click` | 対象リンクの利用者操作 | `destination`: ios_store / android_group / android_test / exporter / guide / vpm_add、`placement`: nav / hero / body / footer / other | ストア・導入・ガイドへ進もうとした操作 |
+| `page_view` | 計測が可能な範囲で、対象ページの表示1回につき1件 | `page_group`: home / mobile / download / exporter / guide / support | 計測できたブラウザーのページ表示 |
+| `acquisition_click` | 対象リンクの利用者操作 | `destination`: ios_store / android_store / android_group / android_test / exporter / guide / vpm_add、`placement`: nav / hero / body / footer | ストア・導入・ガイドへ進もうとした操作 |
 | `guide_video_start` | ガイド動画の最初の実再生 | `video_id`: getting_started | 動画の再生開始 |
 | `guide_video_progress` | 再生した位置が25 / 50 / 75 / 100%に初到達 | `video_id`: getting_started、`percent`: 固定数値 | 同一ページ表示内の再生進行 |
 

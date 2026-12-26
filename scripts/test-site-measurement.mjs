@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import regionWorker from '../measurement/region-worker.mjs';
+import { downloadUrl, stores, taggedStore } from '../public/app-download.mjs';
 
 const source = readFileSync(new URL('../public/site-measurement.js', import.meta.url), 'utf8');
 const flush = () => new Promise(resolve => setImmediate(resolve));
@@ -89,7 +90,69 @@ test('eligible Japan document sends one canonical view and keeps advertising den
 
 const anchor = (href, placement = '') => ({ href,
   closest: selector => selector === 'a[href]' ? anchor(href, placement)
-    : (selector === placement ? {} : null) });
+    : (selector.split(',').includes(placement) ? {} : null) });
+
+test('mobile and download views use exact canonical pages and respect existing privacy gates', async () => {
+  for (const group of ['mobile', 'download']) {
+    const canonical = 'https://vrvlog.fun/' + group + '/';
+    const url = canonical + '?c=DO_NOT_SEND#SECRET';
+    const f = await fixture({ url });
+    assert.deepEqual(f.events(), [{ name: 'page_view', parameters: {
+      send_to: enabled.measurement_id, page_group: group, page_title: group, page_location: canonical, page_referrer: ''
+    } }]);
+    f.context.location.pathname = '/private/SECRET';
+    f.emit('click', anchor(stores.android));
+    assert.equal(f.events().length, 1);
+    for (const options of [{ stopped: true }, { gpc: true }, { dnt: '1' }, { region: 'off' },
+      { offline: true }, { storageBlocked: true }, { url: canonical + 'other/' }, { url: canonical.slice(0, -1) }]) {
+      const blocked = await fixture({ url, ...options });
+      blocked.emit('click', anchor(stores.android));
+      assert.equal(blocked.tags.length, 0);
+      assert.equal(blocked.events().length, 0);
+    }
+  }
+});
+
+test('direct links and tagged smartphone CTAs count only the selected store, never campaign data', async () => {
+  for (const [url, placement] of [['https://vrvlog.fun/', '.product-intro'], ['https://vrvlog.fun/mobile/', '.hero']]) {
+    const f = await fixture({ url });
+    for (const store of [stores.ios, stores.android]) {
+      f.emit('click', anchor(store));
+      const click = f.emit('click', anchor(taggedStore(store, 'campaign-secret'), placement), { ctrlKey: true });
+      assert.equal(click.defaultPrevented, false);
+    }
+    assert.deepEqual(f.events().slice(1).map(e => [e.name, e.parameters.destination, e.parameters.placement]), [
+      ['acquisition_click', 'ios_store', 'body'], ['acquisition_click', 'ios_store', 'hero'],
+      ['acquisition_click', 'android_store', 'body'], ['acquisition_click', 'android_store', 'hero'],
+    ]);
+    assert.doesNotMatch(JSON.stringify(f.window.dataLayer), /campaign-secret|referrer=|mitsuya0077|129133324/);
+  }
+});
+
+test('opening the QR dialog or loading the download landing page is not a store click', async () => {
+  for (const url of ['https://vrvlog.fun/mobile/', downloadUrl]) {
+    const f = await fixture({ url });
+    f.emit('click', anchor(downloadUrl), { defaultPrevented: true });
+    f.emit('click', anchor(downloadUrl));
+    f.emit('click', anchor(stores.ios), { isTrusted: false });
+    f.emit('click', anchor(stores.android), { defaultPrevented: true });
+    assert.deepEqual(f.events().map(e => e.name), ['page_view']);
+    f.emit('auxclick', anchor(taggedStore(stores.android, 'site'), '.app-download-dialog'), { button: 1 });
+    assert.deepEqual(f.events().map(e => e.parameters.destination), [undefined, 'android_store']);
+  }
+});
+
+test('Google Play requires the HTTPS listing with one exact app ID and keeps the test channel distinct', async () => {
+  const f = await fixture();
+  for (const href of [stores.android + '.other', stores.android + '&id=other', stores.android + '&id=com.mitsuya0077.facemaskvtuber',
+    stores.android.replace('?id=', '?id=other&id='), stores.android.replace('details?', 'details/other?'),
+    stores.android.replace('play.google.com', 'play.google.com.example.com'), stores.android.replace('https:', 'http:'),
+    stores.android.replace('play.google.com', 'user@play.google.com'), stores.android.split('?')[0]]) {
+    f.emit('click', anchor(href));
+  }
+  f.emit('click', anchor('https://play.google.com/apps/testing/com.mitsuya0077.facemaskvtuber'));
+  assert.deepEqual(f.events().map(e => e.parameters.destination), [undefined, 'android_test']);
+});
 
 test('link measurement sends fixed labels, preserves modified navigation, and ignores wrong destinations', async () => {
   const f = await fixture();
