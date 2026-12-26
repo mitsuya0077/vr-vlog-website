@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://vrvlog.fun/</loc>
     <lastmod>2026-12-26</lastmod>
@@ -23,6 +24,14 @@
   <url>
     <loc>https://vrvlog.fun/guide/</loc>
     <lastmod>2026-12-26</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://vrvlog.fun/guide/poster.jpg?v=7afbd56256d9</video:thumbnail_loc>
+      <video:title>VR Vlogの使い方｜UnityのアバターをQRコードでスマホに転送</video:title>
+      <video:description>UnityのアバターをVR Vlogに導入する方法を、5分39秒の動画と手順で解説します。ALCOMまたはVCCでエクスポーターを導入し、QRコードでiPhone・Androidに転送できます。</video:description>
+      <video:content_loc>https://vrvlog.fun/guide/vrvlog-start-guide.mp4?v=be86956d2337</video:content_loc>
+      <video:duration>339</video:duration>
+      <video:publication_date>2026-10-28T21:29:02+09:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://vrvlog.fun/exporter/</loc>
@@ -41,10 +50,6 @@
   </url>
   <url>
     <loc>https://vrvlog.fun/support/</loc>
-    <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>https://vrvlog.fun/download/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

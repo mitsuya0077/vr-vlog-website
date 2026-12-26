@@ -12,6 +12,9 @@ import xml.etree.ElementTree as ET
 ORIGIN = "https://vrvlog.fun"
 ROUTES = {"/", "/mobile/", "/download/", "/support/", "/guide/", "/exporter/",
           "/privacy/", "/terms/", "/licenses/", "/vrchat/", "/vrchat/privacy/", "/vrchat/terms/"}
+# The QR landing page redirects smartphone browsers to their native store.
+SITEMAP_ROUTES = ROUTES - {"/download/"}
+VIDEO = "{http://www.google.com/schemas/sitemap-video/1.1}"
 TYPES = {"/": "WebSite", "/mobile/": "MobileApplication", "/vrchat/": "SoftwareApplication"}
 STORES = {"https://apps.apple.com/jp/app/vr-vlog/id6789953414",
           "https://play.google.com/store/apps/details?id=com.mitsuya0077.facemaskvtuber"}
@@ -92,7 +95,7 @@ def audit(root):
     xml = ET.fromstring(read("sitemap.xml"))
     nodes = xml.findall(NS + "url")
     urls = [node.findtext(NS + "loc") for node in nodes]
-    if (xml.tag != NS + "urlset" or len(nodes) != len(ROUTES) or set(urls) != {ORIGIN + r for r in ROUTES}
+    if (xml.tag != NS + "urlset" or len(nodes) != len(SITEMAP_ROUTES) or set(urls) != {ORIGIN + r for r in SITEMAP_ROUTES}
             or any(len(node.findall(NS + "loc")) != 1 for node in nodes)):
         failures.append("sitemap:expected_unique_https_urls")
     today = datetime.now(JST).date()
@@ -130,6 +133,24 @@ def audit(root):
                     seen[key].add(value)
             if route in TYPES and not check_graph(page.values["script"], TYPES[route]):
                 failures.append(route + ":" + TYPES[route])
+            if route == "/guide/":
+                videos = [v for item in nodes if item.findtext(NS + "loc") == url
+                          for v in item.findall(VIDEO + "video")]
+                info = [json.loads(s) for s in page.values["script"]]
+                media = [i for i in info if i.get("@type") == "VideoObject"]
+                if len(videos) != 1 or len(media) != 1:
+                    failures.append(route + ":video_count")
+                else:
+                    for prop, tag in (("name", "title"), ("description", "description"),
+                                      ("uploadDate", "publication_date"), ("thumbnailUrl", "thumbnail_loc"),
+                                      ("contentUrl", "content_loc")):
+                        if not media[0].get(prop) or media[0][prop] != videos[0].findtext(VIDEO + tag):
+                            failures.append(route + ":" + prop)
+                    html = read("guide/index.html")
+                    for attr, prop in (("poster", "thumbnailUrl"), ("src", "contentUrl")):
+                        resource = media[0].get(prop, "")
+                        if not resource.startswith(url) or f'{attr}="{resource[len(url):]}"' not in html:
+                            failures.append(route + ":media_source")
         except (OSError, ValueError, TypeError, AttributeError):
             failures.append(route + ":html_or_jsonld")
     return failures
