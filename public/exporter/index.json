@@ -59,6 +59,31 @@
     },
     "com.vrvlog.liltoon-vrm-exporter": {
       "versions": {
+        "3.0.0": {
+          "name": "com.vrvlog.liltoon-vrm-exporter",
+          "displayName": "VR Vlog lilToon VRM Exporter",
+          "version": "3.0.0",
+          "unity": "2022.3",
+          "description": "Exports a VRM 1.0 MToon fallback and validated lilToon extension in one step.",
+          "dependencies": {
+            "com.unity.mathematics": "1.2.6",
+            "com.unity.timeline": "1.7.6"
+          },
+          "vpmDependencies": {
+            "com.anatawa12.avatar-optimizer": ">=1.7.0"
+          },
+          "author": {
+            "name": "VR Vlog"
+          },
+          "keywords": [
+            "vrm",
+            "liltoon",
+            "exporter",
+            "vpm"
+          ],
+          "zipSHA256": "fd60880bd33a5f0fd2c492e43ceced2781ab72e370668d8eedf30bd9d6cd88c8",
+          "url": "https://github.com/VR-Vlog/VR-Vlog-Avatar-Exporter/releases/download/v3.0.0/com.vrvlog.liltoon-vrm-exporter-3.0.0.zip"
+        },
         "3.0.0-alpha.1": {
           "name": "com.vrvlog.liltoon-vrm-exporter",
           "displayName": "VR Vlog lilToon VRM Exporter",
