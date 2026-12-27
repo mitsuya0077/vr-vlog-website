@@ -21,7 +21,7 @@ export function SiteHeader({ product = "mobile" }: { product?: Product }) {
 export function SiteFooter({ product = "mobile" }: { product?: Product }) {
   const legal = legalLinks[product];
   return <footer className="site-footer"><div className="footer-main"><Brand /><span>© 2026 VR Vlog</span>
-    <nav aria-label="フッターナビゲーション"><a className="discord-link" href="https://discord.gg/QnURQA72Hq" target="_blank" rel="noopener noreferrer" aria-label="公式Discordに参加（新しいタブで開きます）">Discord ↗</a><a href={siteHref(legal.privacy)}>プライバシーポリシー</a><a href={siteHref(legal.terms)}>利用規約</a><a href={siteHref("/licenses/")}>ライセンス・クレジット</a></nav></div>
+    <nav aria-label="フッターナビゲーション"><a className="discord-link" href="https://discord.gg/QnURQA72Hq" target="_blank" rel="noopener noreferrer" aria-label="公式Discordに参加（新しいタブで開きます）">Discord ↗</a><a href={siteHref(legal.privacy)}>プライバシーポリシー</a><a href={siteHref(legal.terms)}>利用規約</a>{product === "mobile" && <a href={siteHref("/commerce/")}>特定商取引法に基づく表記</a>}<a href={siteHref("/licenses/")}>ライセンス・クレジット</a></nav></div>
     {product === "mobile"
       ? <p className="footer-trademark">Apple、Appleのロゴ、iPhoneは、米国およびその他の国で登録されたApple Inc.の商標です。App StoreはApple Inc.のサービスマークです。</p>
       : null}

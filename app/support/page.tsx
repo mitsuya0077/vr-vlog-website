@@ -1,6 +1,6 @@
 import { pageMetadata } from "../metadata";
 import { Subpage } from "../components/SiteChrome";
-import { siteHref } from "../site";
+import { freeAccessParagraphs, siteHref } from "../site";
 import legal from "../../public/legal-documents.json";
 export const metadata = pageMetadata(
   "/support/",
@@ -24,8 +24,8 @@ export default function Support() {
       </details>
       <details id="pricing">
         <summary>無料で使えますか？</summary>
-        <p>通常の撮影・編集・保存・書き出し・共有とエモートは無料です。</p>
-        <p>VR Vlog Proの提供状況はアプリのバージョンや地域によって異なります。料金は購入前にストアの画面でご確認ください。</p>
+        {freeAccessParagraphs.map(text => <p key={text}>{text}</p>)}
+        <p><a className="text-link" href={siteHref("/commerce/")}>特定商取引法に基づく表記</a></p>
         <p><a className="text-link" href={siteHref("/terms/")}>利用規約 第2項（料金・対象機能）</a></p>
       </details>
       <details id="face-tracking">
