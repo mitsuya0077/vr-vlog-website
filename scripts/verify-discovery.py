@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 ORIGIN = "https://vrvlog.fun"
 ROUTES = {"/", "/mobile/", "/download/", "/support/", "/guide/", "/exporter/",
-          "/privacy/", "/terms/", "/licenses/", "/vrchat/", "/vrchat/privacy/", "/vrchat/terms/"}
+          "/privacy/", "/terms/", "/commerce/", "/licenses/", "/vrchat/", "/vrchat/privacy/", "/vrchat/terms/"}
 # The QR landing page redirects smartphone browsers to their native store.
 SITEMAP_ROUTES = ROUTES - {"/download/"}
 VIDEO = "{http://www.google.com/schemas/sitemap-video/1.1}"

@@ -3,11 +3,11 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://vrvlog.fun/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://vrvlog.fun/mobile/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://vrvlog.fun/vrchat/</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://vrvlog.fun/terms/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://vrvlog.fun/licenses/</loc>
@@ -50,6 +50,10 @@
   </url>
   <url>
     <loc>https://vrvlog.fun/support/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://vrvlog.fun/commerce/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>
